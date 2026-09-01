@@ -1,0 +1,62 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: mysql_super_iot
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${MYSQL_DATABASE}
+      MYSQL_USER: ${MYSQL_USER}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+      TZ: ${TZ}
+    ports:
+      - ${MYSQL_HOST_PORT}:${MYSQL_CONTAINER_PORT}
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./database/init:/docker-entrypoint-initdb.d
+    networks:
+      - database_network
+
+  api:
+    build: ./backend
+    env_file: 
+      - .env
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./backend:/app
+    depends_on:
+      - mysql
+     # - redis
+    networks:
+      - app_network
+      - database_network
+  
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile.dev
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./frontend:/app
+      - frontend_node_modules:/app/node_modules
+    environment:
+      # ajuda bastante em Linux/WSL para o watcher
+      CHOKIDAR_USEPOLLING: "true"
+    depends_on:
+      - api
+    networks:
+      - app_network
+
+volumes:
+  mysql_data:
+  frontend_node_modules:
+
+networks:
+  app_network:
+    driver: bridge
+
+  database_network:
+    driver: bridge
+    internal: true
