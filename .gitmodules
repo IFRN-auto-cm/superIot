@@ -1,6 +1,6 @@
-[submodule "frontend"]
-	path = frontend
-	url = https://github.com/creativetimofficial/material-dashboard-react.git
 [submodule "backend"]
 	path = backend
 	url = https://github.com/IFRN-auto-cm/superIot-backEnd.git
+[submodule "frontend"]
+	path = frontend
+	url = https://github.com/IFRN-auto-cm/superIot-frontEnd.git
