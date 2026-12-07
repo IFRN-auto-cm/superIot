@@ -32,6 +32,18 @@ services:
       - app_network
       - database_network
   
+  mqtt-simulator:
+    build: ./mqtt-simulator
+    restart: unless-stopped
+    depends_on:
+      - api
+    environment:
+      API_URL: http://api:5000/interno/dados_mqtt
+      SIM_INTERVAL: "10"
+      SIM_DEVICE_IDS: "esp8266-001,esp8266-002"
+    networks:
+      - app_network
+
   frontend:
     build:
       context: ./frontend
