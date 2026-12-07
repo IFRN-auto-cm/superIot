@@ -39,6 +39,7 @@ services:
       - api
     environment:
       API_URL: http://api:5000/interno/dados_mqtt
+      STATUS_API_URL: http://api:5000/interno/status_mqtt
       SIM_INTERVAL: "10"
       SIM_DEVICE_IDS: "esp8266-001,esp8266-002"
     networks:
